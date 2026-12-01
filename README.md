@@ -4,35 +4,38 @@
 
 ## Project Overview
 
-The Universe 25 Population Simulator is a Python desktop application project that simulates changes in a mouse population across multiple generations. The simulation considers the initial male and female populations, reproduction rates, death rates, and available resources.
+The Universe 25 Population Simulator is a Python desktop application that simulates changes in a mouse population across multiple generations. It considers initial male and female populations, birth rates, death rates, and available resources.
 
-The project aims to demonstrate how these factors affect population growth and decline using a simplified mathematical model. Users can adjust simulation settings and observe how the population changes over time.
+The project aims to demonstrate how these factors affect population growth, decline, and survival through a simplified mathematical model.
 
-The project currently includes a working command-line prototype developed for Progress Report 2.
+For Progress Report 3, the project now includes an integrated graphical user interface (GUI) developed using Tkinter. Users can enter simulation settings, run simulations, view results through tables and charts, and save simulation data.
 
 ## Project Features
 
-### Implemented Features (Progress Report 2)
+### Implemented Features (Progress Report 3)
 
-- **Scenario Setup:** Enter the initial male and female populations, starting resources, and number of generations.
-- **Simulation Settings:** Adjust birth rates, death rates, and resource replenishment.
-- **Population Simulation:** Calculate births, deaths, and population changes for each generation.
-- **Resource Management:** Track resource consumption and replenishment while preventing negative values.
-- **Generation Reports:** Display male and female populations, total population, births, deaths, and remaining resources.
-- **Input Validation:** Reject invalid population values, simulation settings, and unsupported rates.
-- **Final Summary:** Display the final population, total births, total deaths, and remaining resources.
-- **Predefined Scenarios:** Run baseline, resource-constrained, boundary, and invalid-input scenarios.
-- **Custom Scenarios:** Allow users to enter their own simulation settings.
-- **Bookkeeping Verification:** Check whether the simulation follows the required population rules.
+- **Graphical User Interface:** Provides an interactive desktop application using Tkinter.
+- **Scenario Setup:** Allows users to enter initial male and female populations, resources, and simulation settings.
+- **Population Simulation:** Calculates births, randomized deaths, and population changes across generations.
+- **Resource Management:** Handles resource consumption, replenishment, and shortages.
+- **Unlimited Resources:** Allows simulations without resource limitations.
+- **Simulation Controls:** Includes Run, Step, and Reset buttons.
+- **Multiple Simulations:** Supports running at least 1,000 simulations per scenario.
+- **Random Seed:** Allows reproducible simulation results using the same seed.
+- **Generation Reports:** Displays population counts, births, deaths, and resources for each generation.
+- **Population Visualization:** Displays population changes using a graphical chart.
+- **Simulation Summary:** Shows final population, total births, deaths, resources, recovery information, and extinction status.
+- **Data Export:** Allows users to save simulation results as CSV files.
+- **Input Validation:** Rejects invalid inputs and displays appropriate error messages.
+- **Automated Testing:** Includes acceptance, normal, boundary, invalid-input, and simulation-step tests.
 
-### Planned Features
+### Planned Improvements
 
-The following features will be implemented in later development stages:
-
-- **Graphical User Interface:** Create an application window using Tkinter.
-- **Simulation Controls:** Add Run, Step, and Reset buttons.
-- **Data Visualization:** Display population and resource changes using Matplotlib.
-- **Graphical Reports:** Present simulation results through tables and charts.
+- Add a resource history chart.
+- Improve the graphical interface and output presentation.
+- Display simulation end-state information directly on the chart.
+- Review and refine population recovery reporting.
+- Conduct additional testing and debugging before the final defense.
 
 ## Simulation Algorithm
 
@@ -40,130 +43,164 @@ The application uses a generation-based population simulation algorithm.
 
 The simulation begins at Generation 0 using the initial population and resources entered by the user.
 
-For each following generation, the program will:
+For each following generation, the program:
 
-1. Apply resource replenishment.
-2. Calculate deaths based on the mortality rules.
-3. Apply additional deaths when resources are insufficient.
-4. Deduct resources consumed by surviving mice.
-5. Calculate possible births based on the surviving male and female populations.
-6. Limit births according to available resources.
-7. Add newborn mice and deduct their resource consumption.
-8. Record and display the updated population and resources.
+1. Applies resource replenishment when resources are limited.
+2. Calculates randomized deaths based on the death rate.
+3. Applies additional deaths when resources are insufficient.
+4. Deducts resources consumed by surviving mice.
+5. Calculates births based on the surviving population.
+6. Limits births according to available resources.
+7. Distributes newborn mice between males and females.
+8. Updates the population and resource values.
+9. Records the results for the generation.
 
-The simulation continues until the selected generation limit is reached.
-
-The model follows these basic rules:
+The simulation follows these rules:
 
 - New Population = Previous Population + Births - Deaths
 - Total Population = Male Population + Female Population
-- Reproduction requires at least one male and one female mouse.
-- Population and resources must never become negative.
-- Births cannot exceed the available resource capacity.
+- Population and resource values cannot become negative.
+- Reproduction requires both male and female mice.
+- Births cannot exceed available resources when resource limits are enabled.
 
-The simulation uses a simplified mathematical model with deterministic calculations.
+The application supports up to 1,000 generations and uses random seeds to reproduce simulation outcomes.
 
 ## Technologies and Development Tools
 
-- **Programming Language:** Python 3
+- **Programming Language:** Python 3.12 or newer
 - **Development Environments:** PyCharm and Visual Studio Code
-- **Graphical User Interface (Planned):** Tkinter
-- **Data Visualization (Planned):** Matplotlib
-- **Python Libraries:** math and unittest
+- **Graphical User Interface:** Tkinter
+- **Data Visualization:** Tkinter Canvas
+- **Python Libraries:** csv, math, random, tkinter, and unittest
 - **Version Control:** Git and GitHub
 
-The current command-line prototype uses Python's standard library and does not require additional packages.
-
-Tkinter and Matplotlib will be used during the development of the graphical interface and charts.
+The current application uses Python's standard library and does not require additional third-party packages.
 
 ## Project Structure
 
-The application is organized into separate Python files to make development and testing easier.
+The repository contains the following files and folders:
 
-- **main.py** — Initial application entry point, planned for the final application.
-- **model.py** — Contains the working population simulation algorithm, resource calculations, and input validation.
-- **prototype.py** — Runs the functional command-line prototype, interactive menu, reports, and final summary.
-- **validation.py** — Placeholder for future separation of input validation.
-- **state.py** — Placeholder for future simulation state management and controls.
-- **gui.py** — Placeholder for the planned graphical interface, tables, and charts.
-- **tests/** — Directory for automated testing files.
-- **docs/** — Contains project planning and progress report documentation.
+- **universe25_gui.py** — Main integrated graphical application, simulation calculations, and interface controls.
+- **model.py** — Population simulation calculations developed during Progress Report 2.
+- **prototype.py** — Command-line functional prototype from Progress Report 2.
+- **main.py** — Initial application entry point created during project setup.
+- **validation.py** — Initial validation module.
+- **state.py** — Initial simulation state management module.
+- **gui.py** — Initial graphical interface module.
+- **tests/** — Contains automated testing files, including test_system_universe25.py.
+- **docs/** — Contains project documentation and progress reports.
 - **README.md** — Provides project information and instructions.
-- **.gitignore** — Excludes unnecessary Python-generated files from version control.
+- **.gitignore** — Excludes unnecessary Python-generated files from Git.
 
-## Expected Inputs and Outputs
+The current Progress Report 3 graphical application is launched using universe25_gui.py.
 
-### Inputs
+## System Requirements
 
-- Initial male and female population counts
-- Starting resources
-- Number of generations (1–100)
-- Birth rate (0 to 1)
-- Death rate (0 to 1)
-- Resource replenishment per generation
-
-### Outputs
-
-- Generation-by-generation population reports
-- Male and female population counts
-- Total population
-- Number of births and deaths
-- Remaining resources
-- Final simulation summary
-- Simulation end-state
-- Bookkeeping verification result
-
-Population and resource graphs will be added in a later development stage.
-
-## How to Run the Prototype
-
-### Requirements
-
-- Python 3
+- Python 3.12 or newer
+- Windows or macOS
+- Tkinter support
 - Visual Studio Code, PyCharm, or another Python-compatible editor
 
-No additional packages are required to run the current command-line prototype.
+The application was successfully launched and tested on macOS using Python 3.14.10.
 
-### Running the Program
+No external datasets are required.
 
-1. Download or clone the GitHub repository.
-2. Open the project folder in VS Code or PyCharm.
-3. Open the terminal.
-4. Run the following command:
+## How to Run the Application
+
+### Step 1 — Download the Repository
+
+Download or clone the GitHub repository:
+
+https://github.com/MAML623/APPDAET-Group2-Universe25-Population-Simulator
+
+### Step 2 — Open the Project
+
+Open the downloaded project folder in Visual Studio Code or PyCharm.
+
+### Step 3 — Run the Application
+
+Open the terminal in the project folder.
+
+For macOS:
 
 ```bash
-python3 prototype.py
+python3 universe25_gui.py
 ```
 
-On Windows, you may use `python prototype.py` if Python is configured under that command.
+For Windows:
 
-5. Select an option from the interactive menu.
+```bash
+python universe25_gui.py
+```
 
-### Available Menu Options
+The Universe 25 Population Simulator graphical interface should appear.
 
-1. Baseline scenario (plenty of resources)
-2. Resource-constrained scenario
-3. Boundary test (no females)
-4. Invalid-input test (negative males)
-5. Enter custom simulation settings
-0. Exit
+### Step 4 — Enter Simulation Settings
 
-The program displays the population changes for each generation, followed by a final simulation summary.
+Users can configure:
 
-The summary includes:
+- Initial male and female populations
+- Initial resources
+- Number of generations (1–1,000)
+- Birth rate (0–1)
+- Death rate (0–1)
+- Resource replenishment
+- Number of simulations (minimum 1,000)
+- Random seed
+- Unlimited resource option
 
-- Number of generations completed
-- Final population
-- Total births and deaths
-- Remaining resources
-- Final simulation status
-- Bookkeeping verification result
+### Step 5 — Use the Simulation Controls
+
+- **Run:** Executes the simulation using the selected settings.
+- **Step:** Advances the simulation by one generation.
+- **Reset:** Returns the simulation to Generation 0.
+- **Run 1,000+ Simulations:** Executes multiple simulations and displays statistical results.
+- **Save Simulation Data:** Exports simulation results to a CSV file.
+
+### Step 6 — View the Results
+
+The application displays:
+
+- Generation-by-generation results table
+- Population trend graph
+- Simulation summary
+- Multiple simulation results
+- Batch simulation summary
+- Extinction and recovery information
+
+## How to Run the Automated Tests
+
+The project uses Python's built-in unittest framework.
+
+From the main project directory, run:
+
+```bash
+python3 -m unittest discover -s tests -p "test_system_universe25.py" -v
+```
+
+On Windows, use `python` instead of `python3` if necessary.
+
+### Test Coverage
+
+The automated tests include:
+
+- 5 acceptance tests
+- 3 normal tests
+- 2 boundary tests
+- 4 invalid-input tests
+- 1 simulation-step test
+
+**Total: 15 automated tests**
+
+All 15 tests passed during Progress Report 3 verification on macOS.
+
+The tests verify population calculations, resource constraints, randomized deaths, reproducibility, input validation, and generation consistency.
 
 ## Progress Report 1 — Project Foundation
 
-Progress Report 1 focused on planning and preparing the project.
+Progress Report 1 focused on preparing the project.
 
-The group completed the following:
+Completed activities:
 
 - Project understanding and scope
 - Algorithm design and program decomposition
@@ -171,44 +208,75 @@ The group completed the following:
 - GitHub repository initialization
 - Project management and development timeline
 - Initial Python project structure
-- README and Python .gitignore configuration
-
-The group also demonstrated the Git workflow, including cloning, committing, pushing, and pulling changes.
+- Project documentation
 
 ## Progress Report 2 — Functional Prototype
 
-Progress Report 2 focuses on implementing and testing the main simulation algorithm.
+Progress Report 2 focused on implementing the simulation algorithm and command-line prototype.
 
-The project now includes a working command-line prototype.
+Completed activities:
+
+- Implemented population and resource calculations.
+- Created model.py and prototype.py.
+- Added predefined and custom simulation scenarios.
+- Implemented input validation.
+- Displayed generation-by-generation reports.
+- Conducted initial testing and verification.
+- Uploaded the functional prototype to GitHub.
+- Updated the README with prototype instructions.
+
+## Progress Report 3 — Application Integration
+
+Progress Report 3 focuses on integrating the graphical interface, simulation algorithm, and testing components.
 
 ### Completed Developments
 
-- Implemented the main population simulation algorithm in model.py.
-- Added calculations for births, deaths, and resource management.
-- Implemented input validation and population constraints.
-- Created prototype.py with an interactive menu.
-- Added predefined and custom simulation scenarios.
-- Implemented generation-by-generation result reporting.
-- Added a final simulation summary and bookkeeping verification.
-- Tested the prototype using sample simulation scenarios.
-- Uploaded the working Python files to GitHub.
-- Recorded the development progress through meaningful Git commits.
+- Implemented the graphical user interface using Tkinter.
+- Integrated simulation calculations with GUI controls.
+- Added Run, Step, and Reset functionality.
+- Implemented randomized deaths and random seed support.
+- Added the unlimited resources option.
+- Implemented multiple simulation runs.
+- Added generation results and population trend visualization.
+- Implemented CSV data export.
+- Added system testing and verification.
+- Passed all 15 automated tests.
+- Successfully launched and tested the application on macOS.
+- Uploaded universe25_gui.py and test_system_universe25.py to GitHub.
+- Maintained meaningful development commits.
 
 ### Current Development Status
 
-The computational algorithm and command-line prototype are functional.
+The integrated application can accept user inputs, perform population simulations, display results, and export simulation data.
 
-The graphical user interface, interactive GUI controls, and population charts will be developed in the next progress report.
+The graphical application and automated tests are functional based on the completed verification.
+
+Further improvements and final testing are planned before the final project defense.
+
+## Remaining Tasks Before Final Submission
+
+The following improvements have been identified:
+
+1. Review the graphical interface for usability and consistency.
+2. Add a resource history chart if required by the project specification.
+3. Improve how simulation end-states are displayed.
+4. Review population recovery reporting.
+5. Test additional simulation settings and edge cases.
+6. Review the final application against the Project Specification Sheet.
+7. Finalize project documentation and presentation materials.
+8. Perform final integration testing before submission.
 
 ## Project Limitations
 
-The simulator uses a simplified, assumption-driven population model for educational purposes.
+The Universe 25 Population Simulator uses a simplified population model for educational purposes.
 
-It does not scientifically reproduce the historical Universe 25 experiment or simulate individual mouse behaviors and complex social interactions.
+It does not scientifically reproduce the historical Universe 25 experiment or simulate detailed mouse behavior and social interactions.
 
-The current version uses deterministic calculations and does not include random population events.
+Population outcomes depend on the selected parameters and assumptions.
 
-The results are based on the rules and assumptions implemented in the application and should not be interpreted as accurate predictions of real-world population behavior.
+When unlimited resources are enabled, high birth rates and low death rates may produce unrealistically large populations.
+
+The results should therefore be interpreted as simulated outcomes rather than real-world predictions.
 
 ## Group Members
 
@@ -222,13 +290,15 @@ The results are based on the rules and assumptions implemented in the applicatio
 
 ## Project Responsibilities
 
-- **Freyja Santos — Project Leader:** Manages project tasks, deadlines, and coordination.
-- **Dan Jeon Cogie Ramos — GUI Programmer:** Responsible for developing the graphical user interface and controls.
-- **Marc Anton Ledesma — Simulation Programmer:** Assigned to population simulation calculations and computational development.
-- **Mickaela Charmonde Bariñan — Graphs and Reports:** Responsible for population graphs, resource graphs, and reports.
-- **Raymond Josef Barba — Testing and Documentation:** Responsible for testing and preparing documentation.
+- **Freyja Santos — Project Leader:** Project coordination, planning, and deadlines.
+- **Dan Jeon Cogie Ramos — GUI Programmer:** Graphical user interface and application controls.
+- **Marc Anton Ledesma — Simulation Programmer:** Computational development and GitHub integration.
+- **Mickaela Charmonde Bariñan — Graphs and Reports:** Visualization, graphs, and reporting.
+- **Raymond Josef Barba — Testing and Documentation:** Testing, verification, and documentation.
 
-All group members participate in project integration, review, and final presentation.
+These are the documented project responsibilities. Actual development contributions should also be reviewed against the group's work and GitHub commit history.
+
+All group members participate in project review, integration, and final presentation.
 
 ## Instructor
 
@@ -236,6 +306,6 @@ Engr. Bob Mathew D. Sunga, MSc.
 
 ## AI Assistance Disclosure
 
-ChatGPT was used to assist in preparing project planning, organizing documentation, and updating the GitHub README.
+ChatGPT was used to assist in organizing project documentation, reviewing implementation details, and preparing README updates and technical instructions.
 
-The group remains responsible for reviewing, implementing, understanding, and testing the Python application.
+The group remains responsible for reviewing, implementing, understanding, testing, and verifying the Python application.
