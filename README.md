@@ -8,7 +8,7 @@ The Universe 25 Population Simulator is a Python desktop application that simula
 
 The project aims to demonstrate how these factors affect population growth, decline, and survival through a simplified mathematical model.
 
-For Progress Report 3, the project now includes an integrated graphical user interface (GUI) developed using Tkinter. Users can enter simulation settings, run simulations, view population and resource trends through charts, and save simulation data.
+For Progress Report 3, the project now includes an integrated graphical user interface (GUI) developed using Tkinter. Users can enter simulation settings, run simulations, compare population and resource trends in side-by-side charts, and save simulation data.
 
 ## Project Features
 
@@ -23,8 +23,10 @@ For Progress Report 3, the project now includes an integrated graphical user int
 - **Multiple Simulations:** Supports running at least 1,000 simulations per scenario.
 - **Random Seed:** Allows reproducible simulation results using the same seed.
 - **Generation Reports:** Displays population counts, births, deaths, and resources for each generation.
-- **Population Visualization:** Displays population changes across generations using a graphical chart.
-- **Resource Visualization:** Displays remaining resources across generations using a separate resource history chart.
+- **Population Visualization:** Displays population changes across generations using a green line chart.
+- **Resource Visualization:** Displays remaining resources across generations using a blue line chart.
+- **Side-by-Side Charts:** Places the Population Trend and Resource History charts next to each other for easier comparison.
+- **Maximized GUI Window:** Opens the main application in a maximized window, providing more space for results tables and charts on the tested macOS setup.
 - **Simulation Summary:** Shows final population, total births, deaths, resources, recovery information, and extinction status.
 - **Data Export:** Allows users to save simulation results as CSV files.
 - **Input Validation:** Rejects invalid inputs and displays appropriate error messages.
@@ -76,7 +78,7 @@ The application supports up to 1,000 generations and uses random seeds to reprod
 
 The current application uses Python's standard library and does not require additional third-party packages.
 
-Tkinter Canvas is used to display both the population trend chart and the resource history chart.
+Tkinter Canvas is used to display both the population trend chart and the resource history chart side by side.
 
 ## Project Structure
 
@@ -135,7 +137,7 @@ For Windows:
 python universe25_gui.py
 ```
 
-The Universe 25 Population Simulator graphical interface should appear.
+The Universe 25 Population Simulator graphical interface should appear. On the tested macOS setup, it opens maximized to provide more room for tables and charts.
 
 ### Step 4 — Enter Simulation Settings
 
@@ -188,7 +190,7 @@ The application includes two graphical charts:
 - Updates alongside the population chart.
 - Displays a message when unlimited resources are enabled.
 
-Both charts use Tkinter Canvas and are based on the simulation's recorded generation data.
+Both charts use Tkinter Canvas, appear side by side in the application, and are based on the simulation's recorded generation data.
 
 ## How to Run the Automated Tests
 
@@ -216,7 +218,7 @@ The automated tests include:
 
 All 15 tests passed during Progress Report 3 verification on macOS.
 
-The automated tests were also executed again after implementing the Resource History Chart, with all 15 tests passing successfully.
+The automated tests were also executed again after implementing the Resource History Chart and the side-by-side layout, with all 15 tests passing successfully.
 
 The tests verify population calculations, resource constraints, randomized deaths, reproducibility, input validation, and generation consistency.
 
@@ -264,6 +266,8 @@ Progress Report 3 focuses on integrating the graphical interface, simulation alg
 - Added generation results and population trend visualization.
 - Implemented and verified the Resource History Chart alongside the Population Trend Chart.
 - Added automatic chart updates during simulation execution.
+- Improved the interface by arranging the Population Trend and Resource History charts side by side.
+- Updated the GUI to open in a maximized window on the tested macOS setup.
 - Implemented CSV data export.
 - Added system testing and verification.
 - Passed all 15 automated tests.
@@ -298,9 +302,9 @@ The simulation produced the following results:
 
 The Population Trend Chart showed an increase in population, while the Resource History Chart showed resources increasing initially before declining as the population grew.
 
-The results confirmed that both charts displayed the recorded simulation values.
+The results confirmed that both charts displayed the recorded simulation values. The latest interface displays the two charts side by side for easier comparison.
 
-The updated application also passed all 15 automated tests.
+The updated application also passed all 15 automated tests after the layout change.
 
 ### Current Development Status
 
@@ -308,7 +312,7 @@ The integrated application can accept user inputs, perform population simulation
 
 The graphical application and automated tests are functional based on the completed verification.
 
-Both the Population Trend Chart and Resource History Chart have been implemented and tested successfully.
+Both the Population Trend Chart and Resource History Chart have been implemented, displayed side by side, and tested successfully.
 
 Further improvements and final testing are planned before the final project defense.
 

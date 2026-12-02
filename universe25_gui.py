@@ -14,8 +14,10 @@ def apply_resource_shortage(males, females, resources):
 
     male_exact = resources * males / total
     female_exact = resources * females / total
+
     male_survivors = int(male_exact)
     female_survivors = int(female_exact)
+
     remaining = resources - male_survivors - female_survivors
 
     if remaining:
@@ -70,10 +72,23 @@ def advance_generation(state, birth_rate, death_rate, replenishment, unlimited, 
         )
 
         resources -= males + females
-        births = calculate_births(males, females, birth_rate, resources)
+
+        births = calculate_births(
+            males,
+            females,
+            birth_rate,
+            resources
+        )
+
         resources -= births
+
     else:
-        births = calculate_births(males, females, birth_rate, None)
+        births = calculate_births(
+            males,
+            females,
+            birth_rate,
+            None
+        )
 
     new_males = births // 2
     new_females = births - new_males
@@ -93,8 +108,10 @@ def advance_generation(state, birth_rate, death_rate, replenishment, unlimited, 
 
 
 def validate_inputs(values):
-    for key in ("males", "females", "resources", "generations",
-                "replenishment", "runs", "seed"):
+    for key in (
+        "males", "females", "resources",
+        "generations", "replenishment", "runs", "seed"
+    ):
         if type(values[key]) is not int or values[key] < 0:
             raise ValueError(
                 "Population, resources, generations, runs, "
@@ -109,7 +126,9 @@ def validate_inputs(values):
 
     for key in ("birth_rate", "death_rate"):
         if not math.isfinite(values[key]) or not 0 <= values[key] <= 1:
-            raise ValueError("Birth rate and death rate must be between 0 and 1.")
+            raise ValueError(
+                "Birth rate and death rate must be between 0 and 1."
+            )
 
 
 def simulate_one(values, seed):
@@ -128,7 +147,10 @@ def simulate_one(values, seed):
     history = [state.copy()]
     initial_total = state["total"]
     recovery_generation = 0 if initial_total == 0 else None
-    total_resources_supplied = None if values["unlimited"] else values["resources"]
+
+    total_resources_supplied = (
+        None if values["unlimited"] else values["resources"]
+    )
 
     for generation in range(values["generations"]):
         state = advance_generation(
@@ -163,11 +185,12 @@ def simulate_one(values, seed):
 
 
 class Universe25App:
+
     def __init__(self, root):
         self.root = root
         root.title("Universe 25 Population Simulator")
-        root.geometry("1250x850")
-        root.minsize(1050, 700)
+        root.state("zoomed")
+        root.minsize(1050, 600)
 
         self.entries = {}
         self.history = []
@@ -188,7 +211,11 @@ class Universe25App:
             font=("Arial", 18, "bold")
         ).pack(anchor="w", pady=(0, 8))
 
-        inputs = ttk.LabelFrame(main, text="Simulation Inputs", padding=8)
+        inputs = ttk.LabelFrame(
+            main,
+            text="Simulation Inputs",
+            padding=8
+        )
         inputs.pack(fill="x")
 
         fields = [
@@ -205,8 +232,15 @@ class Universe25App:
 
         for i, (key, label, default) in enumerate(fields):
             row, col = divmod(i, 3)
+
             cell = ttk.Frame(inputs)
-            cell.grid(row=row, column=col, sticky="w", padx=8, pady=4)
+            cell.grid(
+                row=row,
+                column=col,
+                sticky="w",
+                padx=8,
+                pady=4
+            )
 
             ttk.Label(cell, text=label).pack(anchor="w")
 
@@ -227,9 +261,23 @@ class Universe25App:
         controls = ttk.Frame(main)
         controls.pack(fill="x", pady=8)
 
-        ttk.Button(controls, text="Run", command=self.run).pack(side="left", padx=3)
-        ttk.Button(controls, text="Step", command=self.step).pack(side="left", padx=3)
-        ttk.Button(controls, text="Reset", command=self.reset).pack(side="left", padx=3)
+        ttk.Button(
+            controls,
+            text="Run",
+            command=self.run
+        ).pack(side="left", padx=3)
+
+        ttk.Button(
+            controls,
+            text="Step",
+            command=self.step
+        ).pack(side="left", padx=3)
+
+        ttk.Button(
+            controls,
+            text="Reset",
+            command=self.reset
+        ).pack(side="left", padx=3)
 
         ttk.Button(
             controls,
@@ -244,9 +292,17 @@ class Universe25App:
         ).pack(side="left", padx=3)
 
         self.status = tk.StringVar(value="Ready")
-        ttk.Label(controls, textvariable=self.status).pack(side="left", padx=12)
 
-        summary = ttk.LabelFrame(main, text="Simulation Summary", padding=8)
+        ttk.Label(
+            controls,
+            textvariable=self.status
+        ).pack(side="left", padx=12)
+
+        summary = ttk.LabelFrame(
+            main,
+            text="Simulation Summary",
+            padding=8
+        )
         summary.pack(fill="x", pady=5)
 
         self.summary_text = tk.StringVar(
@@ -260,7 +316,10 @@ class Universe25App:
             wraplength=1150
         ).pack(anchor="w")
 
-        panels = ttk.Panedwindow(main, orient="horizontal")
+        panels = ttk.Panedwindow(
+            main,
+            orient="horizontal"
+        )
         panels.pack(fill="both", expand=True, pady=5)
 
         left = ttk.Frame(panels)
@@ -269,7 +328,11 @@ class Universe25App:
         panels.add(left, weight=3)
         panels.add(right, weight=2)
 
-        gen_box = ttk.LabelFrame(left, text="Generation Results", padding=5)
+        gen_box = ttk.LabelFrame(
+            left,
+            text="Generation Results",
+            padding=5
+        )
         gen_box.pack(fill="both", expand=True)
 
         gen_cols = (
@@ -300,7 +363,9 @@ class Universe25App:
         )
         batch_box.pack(fill="both", expand=True, pady=(7, 0))
 
-        batch_cols = ("run", "final", "births", "deaths", "recovery", "extinct")
+        batch_cols = (
+            "run", "final", "births", "deaths", "recovery", "extinct"
+        )
 
         self.batch_table = ttk.Treeview(
             batch_box,
@@ -311,7 +376,10 @@ class Universe25App:
 
         for col, label in zip(
             batch_cols,
-            ("Run", "Final Population", "Births", "Deaths", "Recovery Gen.", "Extinct")
+            (
+                "Run", "Final Population", "Births",
+                "Deaths", "Recovery Gen.", "Extinct"
+            )
         ):
             self.batch_table.heading(col, text=label)
             self.batch_table.column(col, width=105, anchor="center")
@@ -325,6 +393,11 @@ class Universe25App:
         )
         charts.pack(fill="both", expand=True)
 
+        # Display both graphs side by side.
+        charts.columnconfigure(0, weight=1)
+        charts.columnconfigure(1, weight=1)
+        charts.rowconfigure(0, weight=1)
+
         self.chart = tk.Canvas(
             charts,
             bg="white",
@@ -332,7 +405,12 @@ class Universe25App:
             highlightthickness=1,
             highlightbackground="#cccccc"
         )
-        self.chart.pack(fill="both", expand=True, pady=(0, 6))
+        self.chart.grid(
+            row=0,
+            column=0,
+            sticky="nsew",
+            padx=(0, 4)
+        )
 
         self.resource_chart = tk.Canvas(
             charts,
@@ -341,9 +419,18 @@ class Universe25App:
             highlightthickness=1,
             highlightbackground="#cccccc"
         )
-        self.resource_chart.pack(fill="both", expand=True)
+        self.resource_chart.grid(
+            row=0,
+            column=1,
+            sticky="nsew",
+            padx=(4, 0)
+        )
 
-        stats = ttk.LabelFrame(right, text="Batch Summary", padding=8)
+        stats = ttk.LabelFrame(
+            right,
+            text="Batch Summary",
+            padding=8
+        )
         stats.pack(fill="x", pady=(7, 0))
 
         self.batch_summary = tk.StringVar(
@@ -371,8 +458,11 @@ class Universe25App:
                 "seed": int(self.entries["seed"].get()),
                 "unlimited": self.unlimited_var.get()
             }
+
         except ValueError:
-            raise ValueError("Please enter valid numeric values in all input fields.")
+            raise ValueError(
+                "Please enter valid numeric values in all input fields."
+            )
 
         validate_inputs(values)
         return values
@@ -404,7 +494,12 @@ class Universe25App:
 
     def update_summary(self, result):
         recovery = result["recovery_generation"]
-        recovery_text = str(recovery) if recovery is not None else "Not reached"
+
+        recovery_text = (
+            str(recovery)
+            if recovery is not None
+            else "Not reached"
+        )
 
         resources = (
             "Unlimited"
@@ -440,7 +535,10 @@ class Universe25App:
 
         left, right, top, bottom = 55, width - 15, 20, height - 35
 
-        values = [row[value_key] for row in self.history]
+        values = [
+            row[value_key]
+            for row in self.history
+        ]
 
         if all(value is None for value in values):
             canvas.create_text(
@@ -464,17 +562,21 @@ class Universe25App:
 
         max_value = max(1, max(numeric_values))
 
-        canvas.create_line(left, top, left, bottom, fill="black")
-        canvas.create_line(left, bottom, right, bottom, fill="black")
+        canvas.create_line(
+            left, top, left, bottom,
+            fill="black"
+        )
+
+        canvas.create_line(
+            left, bottom, right, bottom,
+            fill="black"
+        )
 
         for fraction in (0, 0.5, 1):
             y = bottom - fraction * (bottom - top)
 
             canvas.create_line(
-                left,
-                y,
-                right,
-                y,
+                left, y, right, y,
                 fill="#dddddd"
             )
 
@@ -491,8 +593,17 @@ class Universe25App:
             if value is None:
                 continue
 
-            x = left + index / max(1, len(values) - 1) * (right - left)
-            y = bottom - value / max_value * (bottom - top)
+            x = (
+                left
+                + index / max(1, len(values) - 1)
+                * (right - left)
+            )
+
+            y = (
+                bottom
+                - value / max_value
+                * (bottom - top)
+            )
 
             points.extend((x, y))
 
@@ -502,6 +613,7 @@ class Universe25App:
                 fill=line_color,
                 width=2
             )
+
         elif len(points) == 2:
             canvas.create_oval(
                 points[0] - 3,
@@ -556,6 +668,7 @@ class Universe25App:
 
             self.current_values = values
             self.show_single(history, result)
+
             self.status.set("Single simulation completed.")
 
         except (ValueError, OverflowError) as error:
@@ -572,7 +685,9 @@ class Universe25App:
             )
 
             if current_generation >= values["generations"]:
-                self.status.set("The selected generation limit has been reached.")
+                self.status.set(
+                    "The selected generation limit has been reached."
+                )
                 return
 
             self.current_values = values
@@ -588,6 +703,7 @@ class Universe25App:
             )
 
             self.show_single(history, result)
+
             self.status.set(
                 f"Advanced to generation {current_generation + 1}."
             )
@@ -608,7 +724,8 @@ class Universe25App:
                 "births": 0,
                 "deaths": 0,
                 "resources": (
-                    None if values["unlimited"]
+                    None
+                    if values["unlimited"]
                     else values["resources"]
                 )
             }]
@@ -621,12 +738,15 @@ class Universe25App:
                 "total_births": 0,
                 "total_deaths": 0,
                 "total_resources_supplied": (
-                    None if values["unlimited"]
+                    None
+                    if values["unlimited"]
                     else values["resources"]
                 ),
                 "resources_remaining": initial["resources"],
                 "recovery_generation": (
-                    0 if initial["total"] == 0 else None
+                    0
+                    if initial["total"] == 0
+                    else None
                 ),
                 "extinct": initial["total"] == 0
             }
@@ -636,7 +756,9 @@ class Universe25App:
 
         except ValueError:
             self.history = []
-            self.status.set("Correct the input values, then press Reset.")
+            self.status.set(
+                "Correct the input values, then press Reset."
+            )
 
     def run_batch(self):
         try:
@@ -651,13 +773,19 @@ class Universe25App:
                     values["seed"] + run_number
                 )
 
-                self.batch_records.append((run_number + 1, history))
+                self.batch_records.append(
+                    (run_number + 1, history)
+                )
+
                 self.batch_summaries.append(summary)
 
             for item in self.batch_table.get_children():
                 self.batch_table.delete(item)
 
-            for index, summary in enumerate(self.batch_summaries, start=1):
+            for index, summary in enumerate(
+                self.batch_summaries,
+                start=1
+            ):
                 recovery = summary["recovery_generation"]
 
                 self.batch_table.insert(
@@ -668,7 +796,11 @@ class Universe25App:
                         summary["final_population"],
                         summary["total_births"],
                         summary["total_deaths"],
-                        recovery if recovery is not None else "Not reached",
+                        (
+                            recovery
+                            if recovery is not None
+                            else "Not reached"
+                        ),
                         "Yes" if summary["extinct"] else "No"
                     )
                 )
@@ -701,7 +833,9 @@ class Universe25App:
                 f"({extinct / len(finals) * 100:.1f}%)"
             )
 
-            self.status.set(f"Completed {len(finals)} simulations.")
+            self.status.set(
+                f"Completed {len(finals)} simulations."
+            )
 
         except (ValueError, OverflowError) as error:
             messagebox.showerror("Input Error", str(error))
@@ -723,7 +857,12 @@ class Universe25App:
             return
 
         try:
-            with open(path, "w", newline="", encoding="utf-8") as file:
+            with open(
+                path,
+                "w",
+                newline="",
+                encoding="utf-8"
+            ) as file:
                 writer = csv.writer(file)
 
                 if self.batch_records:
@@ -741,8 +880,11 @@ class Universe25App:
                                 row["females"],
                                 row["births"],
                                 row["deaths"],
-                                "Unlimited" if row["resources"] is None
-                                else row["resources"],
+                                (
+                                    "Unlimited"
+                                    if row["resources"] is None
+                                    else row["resources"]
+                                ),
                                 row["total"]
                             ])
 
@@ -759,8 +901,11 @@ class Universe25App:
                             row["females"],
                             row["births"],
                             row["deaths"],
-                            "Unlimited" if row["resources"] is None
-                            else row["resources"],
+                            (
+                                "Unlimited"
+                                if row["resources"] is None
+                                else row["resources"]
+                            ),
                             row["total"]
                         ])
 
