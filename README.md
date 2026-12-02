@@ -8,7 +8,7 @@ The Universe 25 Population Simulator is a Python desktop application that simula
 
 The project aims to demonstrate how these factors affect population growth, decline, and survival through a simplified mathematical model.
 
-For Progress Report 3, the project now includes an integrated graphical user interface (GUI) developed using Tkinter. Users can enter simulation settings, run simulations, view results through tables and charts, and save simulation data.
+For Progress Report 3, the project now includes an integrated graphical user interface (GUI) developed using Tkinter. Users can enter simulation settings, run simulations, view population and resource trends through charts, and save simulation data.
 
 ## Project Features
 
@@ -23,7 +23,8 @@ For Progress Report 3, the project now includes an integrated graphical user int
 - **Multiple Simulations:** Supports running at least 1,000 simulations per scenario.
 - **Random Seed:** Allows reproducible simulation results using the same seed.
 - **Generation Reports:** Displays population counts, births, deaths, and resources for each generation.
-- **Population Visualization:** Displays population changes using a graphical chart.
+- **Population Visualization:** Displays population changes across generations using a graphical chart.
+- **Resource Visualization:** Displays remaining resources across generations using a separate resource history chart.
 - **Simulation Summary:** Shows final population, total births, deaths, resources, recovery information, and extinction status.
 - **Data Export:** Allows users to save simulation results as CSV files.
 - **Input Validation:** Rejects invalid inputs and displays appropriate error messages.
@@ -31,9 +32,8 @@ For Progress Report 3, the project now includes an integrated graphical user int
 
 ### Planned Improvements
 
-- Add a resource history chart.
 - Improve the graphical interface and output presentation.
-- Display simulation end-state information directly on the chart.
+- Display simulation end-state information directly on the charts.
 - Review and refine population recovery reporting.
 - Conduct additional testing and debugging before the final defense.
 
@@ -76,11 +76,13 @@ The application supports up to 1,000 generations and uses random seeds to reprod
 
 The current application uses Python's standard library and does not require additional third-party packages.
 
+Tkinter Canvas is used to display both the population trend chart and the resource history chart.
+
 ## Project Structure
 
 The repository contains the following files and folders:
 
-- **universe25_gui.py** — Main integrated graphical application, simulation calculations, and interface controls.
+- **universe25_gui.py** — Main integrated graphical application, simulation calculations, interface controls, and population and resource charts.
 - **model.py** — Population simulation calculations developed during Progress Report 2.
 - **prototype.py** — Command-line functional prototype from Progress Report 2.
 - **main.py** — Initial application entry point created during project setup.
@@ -162,11 +164,31 @@ Users can configure:
 The application displays:
 
 - Generation-by-generation results table
-- Population trend graph
+- Population trend chart
+- Resource history chart
 - Simulation summary
 - Multiple simulation results
 - Batch simulation summary
 - Extinction and recovery information
+
+### Population and Resource Charts
+
+The application includes two graphical charts:
+
+**Population Trend Chart**
+
+- Displays changes in the total mouse population across generations.
+- Uses a green line to represent population changes.
+- Updates automatically when users run, step through, or reset the simulation.
+
+**Resource History Chart**
+
+- Displays changes in remaining resources across generations.
+- Uses a blue line to represent resource availability.
+- Updates alongside the population chart.
+- Displays a message when unlimited resources are enabled.
+
+Both charts use Tkinter Canvas and are based on the simulation's recorded generation data.
 
 ## How to Run the Automated Tests
 
@@ -193,6 +215,8 @@ The automated tests include:
 **Total: 15 automated tests**
 
 All 15 tests passed during Progress Report 3 verification on macOS.
+
+The automated tests were also executed again after implementing the Resource History Chart, with all 15 tests passing successfully.
 
 The tests verify population calculations, resource constraints, randomized deaths, reproducibility, input validation, and generation consistency.
 
@@ -227,7 +251,7 @@ Completed activities:
 
 ## Progress Report 3 — Application Integration
 
-Progress Report 3 focuses on integrating the graphical interface, simulation algorithm, and testing components.
+Progress Report 3 focuses on integrating the graphical interface, simulation algorithm, visualization features, and testing components.
 
 ### Completed Developments
 
@@ -238,18 +262,53 @@ Progress Report 3 focuses on integrating the graphical interface, simulation alg
 - Added the unlimited resources option.
 - Implemented multiple simulation runs.
 - Added generation results and population trend visualization.
+- Implemented and verified the Resource History Chart alongside the Population Trend Chart.
+- Added automatic chart updates during simulation execution.
 - Implemented CSV data export.
 - Added system testing and verification.
 - Passed all 15 automated tests.
 - Successfully launched and tested the application on macOS.
+- Verified population and resource trends using a 10-generation simulation.
 - Uploaded universe25_gui.py and test_system_universe25.py to GitHub.
+- Updated the GUI source code with the Resource History Chart.
 - Maintained meaningful development commits.
+- Updated README documentation to reflect the latest features and requirements.
+
+### Resource Chart Verification
+
+The Resource History Chart was implemented as an additional visualization feature during Progress Report 3.
+
+The updated application was tested using the following settings:
+
+- Initial males: 10
+- Initial females: 10
+- Initial resources: 200
+- Generations: 10
+- Birth rate: 0.5
+- Death rate: 0.1
+- Resource replenishment: 30
+- Random seed: 42
+
+The simulation produced the following results:
+
+- Final population: 83
+- Total births: 102
+- Total deaths: 39
+- Remaining resources: 17
+
+The Population Trend Chart showed an increase in population, while the Resource History Chart showed resources increasing initially before declining as the population grew.
+
+The results confirmed that both charts displayed the recorded simulation values.
+
+The updated application also passed all 15 automated tests.
 
 ### Current Development Status
 
-The integrated application can accept user inputs, perform population simulations, display results, and export simulation data.
+The integrated application can accept user inputs, perform population simulations, display results, visualize population and resource trends, and export simulation data.
 
 The graphical application and automated tests are functional based on the completed verification.
+
+Both the Population Trend Chart and Resource History Chart have been implemented and tested successfully.
 
 Further improvements and final testing are planned before the final project defense.
 
@@ -258,13 +317,12 @@ Further improvements and final testing are planned before the final project defe
 The following improvements have been identified:
 
 1. Review the graphical interface for usability and consistency.
-2. Add a resource history chart if required by the project specification.
-3. Improve how simulation end-states are displayed.
-4. Review population recovery reporting.
-5. Test additional simulation settings and edge cases.
-6. Review the final application against the Project Specification Sheet.
-7. Finalize project documentation and presentation materials.
-8. Perform final integration testing before submission.
+2. Improve how simulation end-states are displayed on the charts.
+3. Review population recovery reporting.
+4. Test additional simulation settings and edge cases.
+5. Review the final application against the Project Specification Sheet.
+6. Finalize project documentation and presentation materials.
+7. Perform final integration testing before submission.
 
 ## Project Limitations
 
@@ -288,15 +346,15 @@ The results should therefore be interpreted as simulated outcomes rather than re
 4. RAMOS, DAN JEON COGIE
 5. SANTOS, FREYJA
 
-## Project Responsibilities
+## Progress Report 3 — Group Contributions
 
-- **Freyja Santos — Project Leader:** Project coordination, planning, and deadlines.
-- **Dan Jeon Cogie Ramos — GUI Programmer:** Graphical user interface and application controls.
-- **Marc Anton Ledesma — Simulation Programmer:** Computational development and GitHub integration.
-- **Mickaela Charmonde Bariñan — Graphs and Reports:** Visualization, graphs, and reporting.
-- **Raymond Josef Barba — Testing and Documentation:** Testing, verification, and documentation.
+The following members were assigned to the respective sections of Progress Report 3:
 
-These are the documented project responsibilities. Actual development contributions should also be reviewed against the group's work and GitHub commit history.
+- **Raymond Josef Barba — Part A:** Graphical User Interface Integration
+- **Mickaela Charmonde Bariñan — Part B:** Functional Integration
+- **Freyja Santos — Part C:** System Testing and Debugging
+- **Marc Anton Ledesma — Part D:** GitHub and Software Integration
+- **Dan Jeon Cogie Ramos — Part E:** Final Development Preparation
 
 All group members participate in project review, integration, and final presentation.
 
