@@ -2,6 +2,8 @@
 
 **APPDAET — Python Programming | Group 2**
 
+**Live Web Application:** https://universe25-group2-btis1-simulator.streamlit.app
+
 ## Project Overview
 
 The Universe 25 Population Simulator is a Python application that simulates changes in a mouse population across multiple generations. It considers initial male and female populations, reproduction rates, mortality rates, and available resources.
@@ -12,7 +14,7 @@ The project was originally developed as a command-line prototype during Progress
 
 Following the final project evaluation, the group received recommendations to develop a web-based version, improve the user interface, and include summaries and discussions of the simulation graphs.
 
-The updated project now includes a Streamlit web application that allows users to configure simulation settings, run simulations, analyze population and resource trends, view automatically generated graph explanations, and download simulation results.
+The project now includes a publicly deployed Streamlit web application that allows users to configure simulation settings, run simulations, analyze population and resource trends, view automatically generated graph explanations, and download simulation results.
 
 Both the original desktop application and the new web-based application are retained in the project.
 
@@ -116,7 +118,7 @@ Separating the computational logic from the interface allows the existing algori
 - **Web Data Visualization:** Streamlit charts
 - **Additional Python Libraries:** csv, math, random, and unittest
 - **Version Control:** Git and GitHub
-- **Web Hosting:** Streamlit Community Cloud (deployment planned)
+- **Web Hosting:** Streamlit Community Cloud (deployed)
 
 Python 3.12 or newer is required because the simulation uses `random.binomialvariate()`.
 
@@ -155,7 +157,7 @@ For the web application:
 - Internet browser
 - Streamlit and Pandas
 - Windows or macOS for local development
-- Internet connection for accessing the publicly deployed version once available
+- Internet connection to access the public web application
 
 For the original desktop application:
 
@@ -176,7 +178,7 @@ Download or clone the GitHub repository:
 
 https://github.com/MAML623/APPDAET-Group2-Universe25-Population-Simulator
 
-During final development, the web application changes are maintained on the `APPDAET-FINAL` branch.
+The deployed web application is hosted from the `APPDAET-FINAL` branch.
 
 Use the branch containing `streamlit_app.py`, `simulation_core.py`, and `requirements.txt`.
 
@@ -236,7 +238,7 @@ The default local address is:
 
 http://localhost:8501
 
-This address is for local development. A separate public website link will be provided after deployment.
+This address is for local development. To use the deployed application without installing Python, visit https://universe25-group2-btis1-simulator.streamlit.app.
 
 ### Step 7 — Configure Simulation Settings
 
@@ -567,7 +569,7 @@ Following the instructor's project evaluation, the group received the following 
 2. Add summaries and discussions of the simulation graphs.
 3. Improve the application's user interface.
 
-### Completed Local Developments
+### Completed Final Developments
 
 - Created the Streamlit web application.
 - Separated the simulation logic into simulation_core.py.
@@ -585,45 +587,44 @@ Following the instructor's project evaluation, the group received the following 
 - Passed the existing 15 automated system tests.
 - Checked Python syntax for the new application files.
 - Created requirements.txt for deployment.
+- Published the web application using Streamlit Community Cloud on Python 3.12.
+- Verified the deployed application using the 10-generation test scenario.
 
 ### Current Development Status
 
-The Streamlit web application is functional and has been successfully tested in the local development environment.
+The Streamlit web application is functional, deployed, and accessible through a public Streamlit Community Cloud URL. The local and hosted versions have both been tested with the verified 10-generation scenario.
 
-The application supports population simulations, visualizations, automated graph discussions, multiple simulation results, and CSV exports.
+The application supports population simulations, visualizations, automated graph discussions, multiple simulation results, and CSV exports. The hosted test produced a final population of 83 mice, 102 births, 39 deaths, and 17 remaining resources with the documented settings and seed.
 
-Public deployment and final online verification remain to be completed.
+### Final Handover Tasks
 
-### Remaining Final Tasks
-
-- Commit the updated web application and documentation to GitHub.
-- Configure Streamlit Community Cloud deployment.
-- Verify the hosted application.
+- Commit and push this final README deployment update to the `APPDAET-FINAL` branch.
 - Share the public website link with group members and the instructor.
-- Conduct any necessary final refinements.
+- Confirm that a group member can open and run the hosted app from another browser or device.
+- Conduct any additional refinements required for final submission.
 
 ## Web Deployment
 
-The web application is intended to be deployed using Streamlit Community Cloud.
+The web application has been deployed using Streamlit Community Cloud with these settings:
 
-The deployment will use:
-
-- GitHub repository containing the web application
-- `streamlit_app.py` as the application entry point
-- `requirements.txt` for Python dependencies
-- Python 3.12 or newer
-
-During deployment, the appropriate GitHub branch and Python version must be selected.
+- **GitHub repository:** https://github.com/MAML623/APPDAET-Group2-Universe25-Population-Simulator
+- **Deployment branch:** `APPDAET-FINAL`
+- **Main application file:** `streamlit_app.py`
+- **Dependencies:** `requirements.txt`
+- **Python version:** 3.12
+- **Hosting platform:** Streamlit Community Cloud
 
 ### Deployment Status
 
 **Local web application:** Implemented and tested.
 
-**Public deployment:** Pending.
+**Public deployment:** Successfully deployed.
 
-**Public website URL:** To be added after successful deployment.
+**Live website:** https://universe25-group2-btis1-simulator.streamlit.app
 
-Once deployed, users will be able to open the application through a shareable website link without installing Python locally.
+**Hosted simulation verification:** Passed the documented 10-generation scenario (initial population 20, final population 83, births 102, deaths 39, and resources remaining 17). The population and resource charts and their accompanying discussions displayed correctly.
+
+The public URL allows users to access the simulator in a browser without installing Python locally. Further independent access testing by group members can be completed during final handover.
 
 ## Project Limitations
 
