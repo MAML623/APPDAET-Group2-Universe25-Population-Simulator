@@ -4,40 +4,60 @@
 
 ## Project Overview
 
-The Universe 25 Population Simulator is a Python desktop application that simulates changes in a mouse population across multiple generations. It considers initial male and female populations, birth rates, death rates, and available resources.
+The Universe 25 Population Simulator is a Python application that simulates changes in a mouse population across multiple generations. It considers initial male and female populations, reproduction rates, mortality rates, and available resources.
 
 The project aims to demonstrate how these factors affect population growth, decline, and survival through a simplified mathematical model.
 
-For Progress Report 3, the project now includes an integrated graphical user interface (GUI) developed using Tkinter. Users can enter simulation settings, run simulations, compare population and resource trends in side-by-side charts, and save simulation data.
+The project was originally developed as a command-line prototype during Progress Report 2 and later expanded into a Tkinter desktop application during Progress Report 3.
+
+Following the final project evaluation, the group received recommendations to develop a web-based version, improve the user interface, and include summaries and discussions of the simulation graphs.
+
+The updated project now includes a Streamlit web application that allows users to configure simulation settings, run simulations, analyze population and resource trends, view automatically generated graph explanations, and download simulation results.
+
+Both the original desktop application and the new web-based application are retained in the project.
 
 ## Project Features
 
-### Implemented Features (Progress Report 3)
+### Web-Based Application
 
-- **Graphical User Interface:** Provides an interactive desktop application using Tkinter.
-- **Scenario Setup:** Allows users to enter initial male and female populations, resources, and simulation settings.
-- **Population Simulation:** Calculates births, randomized deaths, and population changes across generations.
-- **Resource Management:** Handles resource consumption, replenishment, and shortages.
+The Streamlit web application includes the following features:
+
+- **Web-Based Interface:** Provides an interactive application accessible through a web browser.
+- **Scenario Setup:** Allows users to configure initial male and female populations, resources, generations, birth rates, and death rates.
+- **Population Simulation:** Calculates births, randomized deaths, and changes in population across generations.
+- **Resource Management:** Handles resource replenishment, consumption, and shortages.
 - **Unlimited Resources:** Allows simulations without resource limitations.
-- **Simulation Controls:** Includes Run, Step, and Reset buttons.
+- **Simulation Controls:** Provides Run, Step, and Reset buttons.
 - **Multiple Simulations:** Supports running at least 1,000 simulations per scenario.
-- **Random Seed:** Allows reproducible simulation results using the same seed.
-- **Generation Reports:** Displays population counts, births, deaths, and resources for each generation.
-- **Population Visualization:** Displays population changes across generations using a green line chart.
-- **Resource Visualization:** Displays remaining resources across generations using a blue line chart.
-- **Side-by-Side Charts:** Places the Population Trend and Resource History charts next to each other for easier comparison.
-- **Maximized GUI Window:** Opens the main application in a maximized window, providing more space for results tables and charts on the tested macOS setup.
-- **Simulation Summary:** Shows final population, total births, deaths, resources, recovery information, and extinction status.
-- **Data Export:** Allows users to save simulation results as CSV files.
-- **Input Validation:** Rejects invalid inputs and displays appropriate error messages.
-- **Automated Testing:** Includes acceptance, normal, boundary, invalid-input, and simulation-step tests.
+- **Random Seed:** Allows reproducible simulation results using a specified seed.
+- **Generation Reports:** Displays male population, female population, total population, births, deaths, and resources for each generation.
+- **Population Visualization:** Displays total population, male population, and female population trends using a line chart.
+- **Resource Visualization:** Displays resource availability across generations using a separate line chart.
+- **Side-by-Side Charts:** Presents population and resource trends next to each other for easier comparison.
+- **Graph Summary and Discussion:** Automatically generates explanations of population growth, decline, extinction, recovery, and resource changes.
+- **Simulation Summary:** Displays initial population, final population, population change, total births, total deaths, and resource information.
+- **Batch Simulation Summary:** Displays average final population, extinction rate, recovery rate, and population ranges across multiple simulations.
+- **CSV Export:** Allows users to download generation reports and batch simulation results.
+- **Input Validation:** Rejects invalid simulation values and displays appropriate messages.
+- **Session Management:** Preserves simulation results while users interact with the web application.
 
-### Planned Improvements
+### Original Desktop Application
 
-- Improve the graphical interface and output presentation.
-- Display simulation end-state information directly on the charts.
-- Review and refine population recovery reporting.
-- Conduct additional testing and debugging before the final defense.
+The Tkinter desktop version remains available and includes:
+
+- Graphical interface developed using Tkinter
+- Population and resource simulation
+- Run, Step, and Reset functionality
+- Multiple simulation scenarios
+- Random seed and unlimited resources options
+- Generation-by-generation reporting
+- Population and resource history charts
+- Side-by-side chart presentation
+- CSV data export
+- Input validation
+- Automated system testing
+
+The desktop application remains part of the repository for documentation, comparison, and reference.
 
 ## Simulation Algorithm
 
@@ -48,68 +68,107 @@ The simulation begins at Generation 0 using the initial population and resources
 For each following generation, the program:
 
 1. Applies resource replenishment when resources are limited.
-2. Calculates randomized deaths based on the death rate.
+2. Calculates randomized deaths based on the mortality rate.
 3. Applies additional deaths when resources are insufficient.
 4. Deducts resources consumed by surviving mice.
-5. Calculates births based on the surviving population.
+5. Calculates possible births based on the surviving male and female populations.
 6. Limits births according to available resources.
-7. Distributes newborn mice between males and females.
-8. Updates the population and resource values.
+7. Distributes newborn mice between male and female populations.
+8. Updates population and resource values.
 9. Records the results for the generation.
 
-The simulation follows these rules:
+The model follows these rules:
 
 - New Population = Previous Population + Births - Deaths
 - Total Population = Male Population + Female Population
-- Population and resource values cannot become negative.
+- Population and resources cannot become negative.
 - Reproduction requires both male and female mice.
-- Births cannot exceed available resources when resource limits are enabled.
+- Births cannot exceed available resources when resource limitations are enabled.
 
-The application supports up to 1,000 generations and uses random seeds to reproduce simulation outcomes.
+The application supports up to 1,000 generations.
+
+Random seeds are used to reproduce simulation outcomes under the same settings and compatible execution environment.
+
+### Simulation Core
+
+The web application uses `simulation_core.py` to handle population calculations independently of the user interface.
+
+This module includes functions for:
+
+- Resource shortage management
+- Randomized death calculations
+- Birth calculations
+- Generation advancement
+- Simulation input validation
+- Complete simulation execution
+- Generation history and final summary generation
+
+Separating the computational logic from the interface allows the existing algorithm to be reused in the web application without depending on Tkinter.
 
 ## Technologies and Development Tools
 
 - **Programming Language:** Python 3.12 or newer
-- **Development Environments:** PyCharm and Visual Studio Code
-- **Graphical User Interface:** Tkinter
-- **Data Visualization:** Tkinter Canvas
-- **Python Libraries:** csv, math, random, tkinter, and unittest
+- **Development Environments:** Visual Studio Code and PyCharm
+- **Web Application Framework:** Streamlit
+- **Web Data Handling:** Pandas
+- **Desktop Graphical Interface:** Tkinter
+- **Desktop Data Visualization:** Tkinter Canvas
+- **Web Data Visualization:** Streamlit charts
+- **Additional Python Libraries:** csv, math, random, and unittest
 - **Version Control:** Git and GitHub
+- **Web Hosting:** Streamlit Community Cloud (deployment planned)
 
-The current application uses Python's standard library and does not require additional third-party packages.
+Python 3.12 or newer is required because the simulation uses `random.binomialvariate()`.
 
-Tkinter Canvas is used to display both the population trend chart and the resource history chart side by side.
+The web application requires Streamlit and Pandas, which are listed in `requirements.txt`.
+
+The original Tkinter application uses Python's standard-library modules and does not require the web application's third-party packages.
 
 ## Project Structure
 
-The repository contains the following files and folders:
+The repository contains the following important files and folders:
 
-- **universe25_gui.py** — Main integrated graphical application, simulation calculations, interface controls, and population and resource charts.
+- **streamlit_app.py** — Main Streamlit web application, including simulation inputs, controls, charts, summaries, and CSV exports.
+- **simulation_core.py** — Population simulation algorithm used by the web application.
+- **requirements.txt** — Python dependencies required by the web application.
+- **universe25_gui.py** — Original Tkinter desktop application and integrated simulation logic.
 - **model.py** — Population simulation calculations developed during Progress Report 2.
 - **prototype.py** — Command-line functional prototype from Progress Report 2.
-- **main.py** — Initial application entry point created during project setup.
-- **validation.py** — Initial validation module.
+- **main.py** — Initial application entry point.
+- **validation.py** — Initial input validation module.
 - **state.py** — Initial simulation state management module.
 - **gui.py** — Initial graphical interface module.
-- **tests/** — Contains automated testing files, including test_system_universe25.py.
-- **docs/** — Contains project documentation and progress reports.
-- **README.md** — Provides project information and instructions.
-- **.gitignore** — Excludes unnecessary Python-generated files from Git.
+- **tests/** — Automated system tests and related testing documentation.
+- **docs/** — Project planning, progress reports, and other documentation.
+- **README.md** — Project overview, instructions, features, and development progress.
+- **.gitignore** — Excludes unnecessary local and generated files from version control.
 
-The current Progress Report 3 graphical application is launched using universe25_gui.py.
+The Streamlit application is launched using `streamlit_app.py`.
+
+The original Tkinter application is launched using `universe25_gui.py`.
 
 ## System Requirements
 
-- Python 3.12 or newer
-- Windows or macOS
-- Tkinter support
-- Visual Studio Code, PyCharm, or another Python-compatible editor
+For the web application:
 
-The application was successfully launched and tested on macOS using Python 3.14.10.
+- Python 3.12 or newer
+- Internet browser
+- Streamlit and Pandas
+- Windows or macOS for local development
+- Internet connection for accessing the publicly deployed version once available
+
+For the original desktop application:
+
+- Python 3.12 or newer
+- Tkinter support
+- Windows or macOS
+- Python-compatible development environment
+
+The applications were developed and tested locally on macOS.
 
 No external datasets are required.
 
-## How to Run the Application
+## How to Run the Web Application
 
 ### Step 1 — Download the Repository
 
@@ -117,13 +176,121 @@ Download or clone the GitHub repository:
 
 https://github.com/MAML623/APPDAET-Group2-Universe25-Population-Simulator
 
+During final development, the web application changes are maintained on the `APPDAET-FINAL` branch.
+
+Use the branch containing `streamlit_app.py`, `simulation_core.py`, and `requirements.txt`.
+
 ### Step 2 — Open the Project
 
-Open the downloaded project folder in Visual Studio Code or PyCharm.
+Open the project folder in Visual Studio Code or another Python-compatible development environment.
 
-### Step 3 — Run the Application
+### Step 3 — Create a Virtual Environment
 
-Open the terminal in the project folder.
+For macOS:
+
+```bash
+python3 -m venv .venv
+```
+
+For Windows:
+
+```bash
+python -m venv .venv
+```
+
+### Step 4 — Activate the Virtual Environment
+
+For macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+For Windows Command Prompt:
+
+```bat
+.venv\Scripts\activate
+```
+
+### Step 5 — Install Dependencies
+
+Run:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+This installs the required Streamlit and Pandas libraries.
+
+### Step 6 — Launch the Web Application
+
+Run:
+
+```bash
+python -m streamlit run streamlit_app.py
+```
+
+The application should open in a web browser.
+
+The default local address is:
+
+http://localhost:8501
+
+This address is for local development. A separate public website link will be provided after deployment.
+
+### Step 7 — Configure Simulation Settings
+
+Users can configure:
+
+- Initial males
+- Initial females
+- Initial resources
+- Generations (1–1,000)
+- Birth rate (0–1)
+- Death rate (0–1)
+- Resource replenishment
+- Random seed
+- Unlimited Resources
+- Number of simulations (minimum 1,000)
+
+### Step 8 — Use Simulation Controls
+
+- **Run:** Executes the complete simulation using the selected settings.
+- **Step:** Advances the simulation by one generation.
+- **Reset:** Returns the simulation results to Generation 0.
+- **Run 1,000+ Simulations:** Executes multiple simulations and displays comparative statistics.
+
+### Step 9 — View Results
+
+The application displays:
+
+- Initial and final population
+- Population change
+- Total births and deaths
+- Total resources supplied
+- Remaining resources
+- Extinction status
+- Population recovery generation
+- Generation-by-generation results
+- Population and resource charts
+- Automatic graph discussions
+- Multiple simulation results
+- Batch simulation statistics
+
+### Step 10 — Export Data
+
+Users can download:
+
+- Generation Results CSV
+- Batch Simulation Results CSV
+
+The downloaded files can be opened in spreadsheet applications for further analysis.
+
+## How to Run the Original Desktop Application
+
+The original Tkinter application is still available.
+
+From the project directory, run:
 
 For macOS:
 
@@ -137,76 +304,87 @@ For Windows:
 python universe25_gui.py
 ```
 
-The Universe 25 Population Simulator graphical interface should appear. On the tested macOS setup, it opens maximized to provide more room for tables and charts.
+The desktop graphical interface should open.
 
-### Step 4 — Enter Simulation Settings
+Users can configure simulation settings, execute scenarios, view results, and export simulation data.
 
-Users can configure:
+## Population and Resource Visualization
 
-- Initial male and female populations
-- Initial resources
-- Number of generations (1–1,000)
-- Birth rate (0–1)
-- Death rate (0–1)
-- Resource replenishment
-- Number of simulations (minimum 1,000)
-- Random seed
-- Unlimited resource option
+### Population Trend Chart
 
-### Step 5 — Use the Simulation Controls
+The population chart displays:
 
-- **Run:** Executes the simulation using the selected settings.
-- **Step:** Advances the simulation by one generation.
-- **Reset:** Returns the simulation to Generation 0.
-- **Run 1,000+ Simulations:** Executes multiple simulations and displays statistical results.
-- **Save Simulation Data:** Exports simulation results to a CSV file.
+- Total population
+- Male population
+- Female population
+- Population changes across generations
 
-### Step 6 — View the Results
+The graph updates when users run or step through a simulation.
 
-The application displays:
+The chart allows users to observe whether the simulated population increases, decreases, stabilizes, or reaches extinction.
 
-- Generation-by-generation results table
-- Population trend chart
-- Resource history chart
-- Simulation summary
-- Multiple simulation results
-- Batch simulation summary
-- Extinction and recovery information
+### Resource Trend Chart
 
-### Population and Resource Charts
+The resource chart displays remaining resources across generations.
 
-The application includes two graphical charts:
+It illustrates how resource replenishment and consumption affect resource availability during the simulation.
 
-**Population Trend Chart**
+When Unlimited Resources is enabled, the web application displays a message indicating that the resource history chart is not applicable.
 
-- Displays changes in the total mouse population across generations.
-- Uses a green line to represent population changes.
-- Updates automatically when users run, step through, or reset the simulation.
+### Summary and Discussion of Graphs
 
-**Resource History Chart**
+Following the instructor's recommendations, the web application includes automatically generated explanations for the simulation graphs.
 
-- Displays changes in remaining resources across generations.
-- Uses a blue line to represent resource availability.
-- Updates alongside the population chart.
-- Displays a message when unlimited resources are enabled.
+The discussion identifies:
 
-Both charts use Tkinter Canvas, appear side by side in the application, and are based on the simulation's recorded generation data.
+- Initial and final population
+- Net population increase or decrease
+- Highest population and the generation in which it occurred
+- Total births and deaths
+- Resource availability changes
+- Lowest recorded resource level
+- Population recovery information
+- Extinction status where applicable
 
-## How to Run the Automated Tests
+The explanations are generated using predefined rules and actual simulation results.
+
+The graph discussions are intended to help users interpret the output of the simplified population model.
+
+## Multiple Simulation Analysis
+
+The web application supports batch simulation runs.
+
+Users can run at least 1,000 simulations using the selected settings.
+
+The application uses different random seeds for individual runs, allowing users to observe varying simulation outcomes.
+
+The batch summary includes:
+
+- Number of simulations
+- Average final population
+- Extinction rate
+- Recovery rate
+- Lowest final population
+- Highest final population
+- Individual simulation results
+
+Batch results can also be exported as a CSV file.
+
+## System Testing and Verification
 
 The project uses Python's built-in unittest framework.
 
-From the main project directory, run:
+### How to Run the Automated Tests
+
+From the project directory, run:
 
 ```bash
-python3 -m unittest discover -s tests -p "test_system_universe25.py" -v
+python -m unittest discover -s tests -p "test_system_universe25.py" -v
 ```
 
-On Windows, use `python` instead of `python3` if necessary.
+### Automated Test Coverage
 
-### Test Coverage
-
-The automated tests include:
+The existing system test suite includes:
 
 - 5 acceptance tests
 - 3 normal tests
@@ -216,15 +394,122 @@ The automated tests include:
 
 **Total: 15 automated tests**
 
-All 15 tests passed during Progress Report 3 verification on macOS.
+All 15 existing automated tests passed during the final revision verification.
 
-The automated tests were also executed again after implementing the Resource History Chart and the side-by-side layout, with all 15 tests passing successfully.
+These tests cover the original simulation implementation, including population calculations, resource constraints, random deaths, reproducibility, input validation, and generation consistency.
 
-The tests verify population calculations, resource constraints, randomized deaths, reproducibility, input validation, and generation consistency.
+The new Streamlit interface was also checked manually. The existing automated suite does not constitute full automated coverage of the web interface.
+
+### Simulation Core Verification
+
+The web application's simulation core was compared against the original desktop simulation implementation using identical settings and a fixed random seed.
+
+The comparison produced matching results.
+
+The web application was also tested using the verified simulation scenario described below.
+
+## Verified Simulation Scenario
+
+The following settings were used during testing:
+
+| Setting | Value |
+|---|---:|
+| Initial Males | 10 |
+| Initial Females | 10 |
+| Initial Resources | 200 |
+| Generations | 10 |
+| Birth Rate | 0.5 |
+| Death Rate | 0.1 |
+| Resource Replenishment | 30 |
+| Random Seed | 42 |
+| Unlimited Resources | Disabled |
+
+The simulation produced:
+
+| Result | Value |
+|---|---:|
+| Initial Population | 20 |
+| Final Population | 83 |
+| Total Births | 102 |
+| Total Deaths | 39 |
+| Total Resources Supplied | 500 |
+| Resources Remaining | 17 |
+| Population Recovery Generation | 1 |
+| Extinct | No |
+
+The results satisfy the population accounting formula:
+
+20 + 102 - 39 = 83
+
+The Population Trend Chart showed an overall increase in population.
+
+The Resource Trend Chart showed resources increasing initially before decreasing as the population grew and resource consumption increased.
+
+The web application generated a written discussion explaining these changes.
+
+### Step and Reset Verification
+
+The Step and Reset controls were tested using the same scenario.
+
+After Reset, the simulation returned to Generation 0.
+
+The first Step produced:
+
+- Generation: 1
+- Population: 24
+- Total births: 5
+- Total deaths: 1
+- Resources remaining: 206
+
+The second Step produced:
+
+- Generation: 2
+- Population: 26
+- Total births: 10
+- Total deaths: 4
+- Resources remaining: 210
+
+Both results were consistent with the full simulation.
+
+### Batch Simulation Verification
+
+A batch of 1,000 simulations was executed using the verified scenario.
+
+The results included:
+
+- Simulations: 1,000
+- Average final population: 67.15
+- Extinction rate: 0.0%
+- Recovery rate: 100.0%
+- Lowest final population: 22
+- Highest final population: 97
+
+These values describe the tested batch and may change with different simulation settings or random seeds.
+
+### CSV Export Verification
+
+The application successfully generated:
+
+- `universe25_generations.csv`
+- `universe25_batch_results.csv`
+
+The exported generation results and batch data were checked against the corresponding results displayed in the web application.
+
+### Unlimited Resources Verification
+
+The Unlimited Resources option was tested.
+
+The application:
+
+- Executed the simulation successfully.
+- Displayed Unlimited for resource-related summary values.
+- Omitted the resource history graph.
+- Displayed an explanation that resource history was not applicable.
+- Continued displaying population trends and generation results.
 
 ## Progress Report 1 — Project Foundation
 
-Progress Report 1 focused on preparing the project.
+Progress Report 1 focused on preparing the project for development.
 
 Completed activities:
 
@@ -238,7 +523,7 @@ Completed activities:
 
 ## Progress Report 2 — Functional Prototype
 
-Progress Report 2 focused on implementing the simulation algorithm and command-line prototype.
+Progress Report 2 focused on implementing the population simulation algorithm and command-line prototype.
 
 Completed activities:
 
@@ -253,92 +538,108 @@ Completed activities:
 
 ## Progress Report 3 — Application Integration
 
-Progress Report 3 focuses on integrating the graphical interface, simulation algorithm, visualization features, and testing components.
+Progress Report 3 focused on graphical interface integration, simulation functionality, visualization, and system testing.
 
-### Completed Developments
+Completed developments:
 
-- Implemented the graphical user interface using Tkinter.
+- Implemented the Tkinter graphical interface.
 - Integrated simulation calculations with GUI controls.
 - Added Run, Step, and Reset functionality.
 - Implemented randomized deaths and random seed support.
 - Added the unlimited resources option.
 - Implemented multiple simulation runs.
-- Added generation results and population trend visualization.
-- Implemented and verified the Resource History Chart alongside the Population Trend Chart.
-- Added automatic chart updates during simulation execution.
-- Improved the interface by arranging the Population Trend and Resource History charts side by side.
+- Added generation results and population visualization.
+- Added the Resource History Chart.
+- Displayed population and resource charts side by side.
+- Improved the desktop interface layout.
 - Updated the GUI to open in a maximized window on the tested macOS setup.
 - Implemented CSV data export.
-- Added system testing and verification.
+- Added and executed automated system tests.
 - Passed all 15 automated tests.
-- Successfully launched and tested the application on macOS.
-- Verified population and resource trends using a 10-generation simulation.
-- Uploaded universe25_gui.py and test_system_universe25.py to GitHub.
-- Updated the GUI source code with the Resource History Chart.
-- Maintained meaningful development commits.
-- Updated README documentation to reflect the latest features and requirements.
+- Tested and verified the integrated application on macOS.
+- Maintained GitHub commits and project documentation.
 
-### Resource Chart Verification
+## Final Project Revisions — Web Application
 
-The Resource History Chart was implemented as an additional visualization feature during Progress Report 3.
+Following the instructor's project evaluation, the group received the following recommendations:
 
-The updated application was tested using the following settings:
+1. Develop a web-based version of the application.
+2. Add summaries and discussions of the simulation graphs.
+3. Improve the application's user interface.
 
-- Initial males: 10
-- Initial females: 10
-- Initial resources: 200
-- Generations: 10
-- Birth rate: 0.5
-- Death rate: 0.1
-- Resource replenishment: 30
-- Random seed: 42
+### Completed Local Developments
 
-The simulation produced the following results:
-
-- Final population: 83
-- Total births: 102
-- Total deaths: 39
-- Remaining resources: 17
-
-The Population Trend Chart showed an increase in population, while the Resource History Chart showed resources increasing initially before declining as the population grew.
-
-The results confirmed that both charts displayed the recorded simulation values. The latest interface displays the two charts side by side for easier comparison.
-
-The updated application also passed all 15 automated tests after the layout change.
+- Created the Streamlit web application.
+- Separated the simulation logic into simulation_core.py.
+- Reused and verified the existing population calculations.
+- Added all simulation input settings to the web interface.
+- Implemented Run, Step, and Reset controls.
+- Implemented batch simulations.
+- Added population and resource trend charts.
+- Added a summary dashboard.
+- Implemented automatic graph discussions.
+- Added generation-by-generation results.
+- Added CSV download functionality.
+- Verified unlimited resource scenarios.
+- Verified results against the desktop application.
+- Passed the existing 15 automated system tests.
+- Checked Python syntax for the new application files.
+- Created requirements.txt for deployment.
 
 ### Current Development Status
 
-The integrated application can accept user inputs, perform population simulations, display results, visualize population and resource trends, and export simulation data.
+The Streamlit web application is functional and has been successfully tested in the local development environment.
 
-The graphical application and automated tests are functional based on the completed verification.
+The application supports population simulations, visualizations, automated graph discussions, multiple simulation results, and CSV exports.
 
-Both the Population Trend Chart and Resource History Chart have been implemented, displayed side by side, and tested successfully.
+Public deployment and final online verification remain to be completed.
 
-Further improvements and final testing are planned before the final project defense.
+### Remaining Final Tasks
 
-## Remaining Tasks Before Final Submission
+- Commit the updated web application and documentation to GitHub.
+- Configure Streamlit Community Cloud deployment.
+- Verify the hosted application.
+- Share the public website link with group members and the instructor.
+- Conduct any necessary final refinements.
 
-The following improvements have been identified:
+## Web Deployment
 
-1. Review the graphical interface for usability and consistency.
-2. Improve how simulation end-states are displayed on the charts.
-3. Review population recovery reporting.
-4. Test additional simulation settings and edge cases.
-5. Review the final application against the Project Specification Sheet.
-6. Finalize project documentation and presentation materials.
-7. Perform final integration testing before submission.
+The web application is intended to be deployed using Streamlit Community Cloud.
+
+The deployment will use:
+
+- GitHub repository containing the web application
+- `streamlit_app.py` as the application entry point
+- `requirements.txt` for Python dependencies
+- Python 3.12 or newer
+
+During deployment, the appropriate GitHub branch and Python version must be selected.
+
+### Deployment Status
+
+**Local web application:** Implemented and tested.
+
+**Public deployment:** Pending.
+
+**Public website URL:** To be added after successful deployment.
+
+Once deployed, users will be able to open the application through a shareable website link without installing Python locally.
 
 ## Project Limitations
 
-The Universe 25 Population Simulator uses a simplified population model for educational purposes.
+The Universe 25 Population Simulator uses a simplified, assumption-driven mathematical population model for educational purposes.
 
-It does not scientifically reproduce the historical Universe 25 experiment or simulate detailed mouse behavior and social interactions.
+It does not scientifically reproduce the historical Universe 25 experiment or simulate detailed mouse behaviors and social interactions.
 
-Population outcomes depend on the selected parameters and assumptions.
+The simulator does not incorporate every real-world ecological or behavioral factor that affects animal populations.
 
-When unlimited resources are enabled, high birth rates and low death rates may produce unrealistically large populations.
+Population outcomes depend on the selected simulation parameters and implemented rules.
 
-The results should therefore be interpreted as simulated outcomes rather than real-world predictions.
+When unlimited resources are enabled, high birth rates and low death rates may produce unrealistically large population values.
+
+The automatically generated graph discussions are rule-based explanations of simulated results rather than scientific conclusions.
+
+The application is intended for educational simulation and should not be used to predict actual animal population behavior.
 
 ## Group Members
 
@@ -368,6 +669,6 @@ Engr. Bob Mathew D. Sunga, MSc.
 
 ## AI Assistance Disclosure
 
-ChatGPT was used to assist in organizing project documentation, reviewing implementation details, and preparing README updates and technical instructions.
+ChatGPT was used to assist in project planning, organizing documentation, reviewing implementation details, preparing code suggestions, troubleshooting, and updating the README and technical instructions.
 
-The group remains responsible for reviewing, implementing, understanding, testing, and verifying the Python application.
+The group remains responsible for reviewing, implementing, understanding, testing, and verifying the Python application and its outputs.
